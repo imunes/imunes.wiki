@@ -2,6 +2,7 @@
 An overview of scripting tools for IMUNES can be found on the following [link](https://github.com/imunes/imunes/wiki/Making-scripts-for-IMUNES).
 
 These scripting tools are used for testing IMUNES. These tests are part of the [imunes-examples](https://github.com/imunes/imunes-examples) repository.
+Scripted IMUNES topologies can also be found in the [imunes-security](https://github.com/imunes/imunes-security) repository.
 
 # Troubleshooting
 
