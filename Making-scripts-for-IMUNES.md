@@ -31,18 +31,7 @@ IMUNES includes the following tools that enable easy scripting for virtual topol
  - `hcp` - copies files to/from (between) virtual nodes (i.e. copying config, log files)
  - `vlink` - alters all link properties (bandwidth, delay, BER, duplicate) - __works only on FreeBSD__
  - `cleanupAll` - shuts down __all__ running experiments:
-```console
-# cleanupAll
-Cleaning experiment with eid i29bf.
-Using experiment ID 'i29bf'.
-Stopping ngraphs and vimages...
-100.0%                                          
-Destroying links...
-100.0%                                          
-Shutting down vimages...
-100.0%                                          
-Cleanup completed in 0.979 seconds.
-```
+
 ### himage
 The `himage` command is a wrapper:
 - for `jls` and `jexec` tools on FreeBSD:
@@ -153,4 +142,18 @@ Modifying a link in a specific experiment (i.e. Experiment ID = i56ad):
 To reset the link settings to the default values the `-r` flag is used:
 ```console
 # vlink -r router1-pc1@i56ad
+```
+### cleanupAll
+`cleanupAll` shuts down all running experiments:
+```console
+# cleanupAll
+Cleaning experiment with eid i29bf.
+Using experiment ID 'i29bf'.
+Stopping ngraphs and vimages...
+100.0%                                          
+Destroying links...
+100.0%                                          
+Shutting down vimages...
+100.0%                                          
+Cleanup completed in 0.979 seconds.
 ```
