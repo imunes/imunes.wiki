@@ -4,7 +4,7 @@ Jump to:
  - [RIP](#rip)
  - [OSPF](#ospf)
  - [DHCP](#dhcp)
- - [DNS](#dns-mail-and-web)
+ - [DNS, Mail and WEB](#dns-mail-and-web)
  - [IPsec](#ipsec)
 
 ## Ping
@@ -263,18 +263,18 @@ To run the SMTP and POP servers, position yourself in the `imunes-examples/DNS+M
 
 To see SMTP packests, start capturing packets on the _eth0_ interface of the node _mm_ and use _Sylpheed_ (right click on the _mm_ node and click `Mail client`) to send an e-mail to `imunes@zpm.fer.hr`. If running _Sylpheed_ for the first time, follow the wizard to create a mailbox before sending a message:
  - select _Create mailbox at the following default location_ (/root/Mail) -> OK
- - select account type: POP3 -> Forward
- - Display name: Your Name, E-mail address: root@tel.fer.hr -> Forward
- - User ID: root, POP3 server & SMTP server: www.tel.fer.hr -> Forward
+ - _Select account type_: `POP3` -> Forward
+ - _Display name_: `Your Name`, _E-mail address_: `root@tel.fer.hr` -> Forward
+ - _User ID_: `root`, _POP3 server_ & _SMTP server_: `www.tel.fer.hr` -> Forward
  - Close
 
 Compose a custom message and send it to `imunes@zpm.fer.hr`.
 
 After sending an e-mail, start capturing packets on the _eth0_ interface of the node _pc_ and use _Sylpheed_ to fetch a sent message. If running _Sylpheed_ for the first time, follow the same wizard as before to create a mailbox on _pc_:
  - select _Create mailbox at the following default location_ (/root/Mail) -> OK
- - select account type: POP3 -> Forward
- - Display name: Imunes, E-mail address: imunes@zpm.fer.hr -> Forward
- - User ID: root, POP3 server & SMTP server: www.zpm.fer.hr -> Forward
+ - _Select account type_: `POP3` -> Forward
+ - _Display name_: `Imunes`, _E-mail address_: `imunes@zpm.fer.hr` -> Forward
+ - _User ID_: `root`, _POP3 server_ & _SMTP server_: `www.zpm.fer.hr` -> Forward
  - Close
 
 Press _Get_ to fetch the previously sent message (the password for user `imunes` is `imunes`). Open the received message.
