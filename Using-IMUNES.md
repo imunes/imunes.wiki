@@ -118,7 +118,7 @@ _Terminate_ the current experiment, open the topology `imunes-examples/RIP/RIP1.
 
 _Execute_ the experiment, right click on the _router2_ node and use _Wireshark_ to capture traffic on the _eth2_ interface.
 
-To show the _router2_ routing table, right click on the _router2_ node, open the Quagga console shell (`vtysh`), press `q` to enable command input and execute:
+To show the _router2_ routing table, right click on the _router2_ node, open the _Quagga_ console shell (`vtysh`), press 'q' to enable command input and execute:
 
 ```console
 router2# show ip rip
@@ -149,6 +149,58 @@ If you ping the _server_ node from the _pc_ node, you will get the ping reply. A
 You can also check every route status in the `vtysh` shell with the `show ip rip status` command.
 
 ## OSPF
+
+Open the topology `imunes-examples/OSPF/OSPF.imn` and you should see this:
+
+![](http://imunes.net/images/ospf_topology.png)
+
+_Execute_ the experiment, right click on the _router2_ node and use _Wireshark_ to capture traffic on the _eth2_ interface.
+
+You will see pairs of OSPF _Hello Packet_ packets for exchanging routes: from _router2_ to _router3_ and from _router3_ to _router2_.
+
+Double click on the _pc7_ node to open the console shell and execute:
+```console
+root@pc7:/ # ping 10.0.7.2
+```
+
+to ping the _host5_ node and check whether the routers work.
+
+Next example shows what happens when one of the routers stop working.
+
+_Terminate_ the current experiment, open the topology `imunes-examples/OSPF/OSPF1.imn` and you should see this:
+
+![](http://imunes.net/images/ospf1_topology.png)
+
+_Execute_ the experiment, right click on the _router2_ node and use _Wireshark_ to capture traffic on the _eth2_ interface.
+
+To show the _router2_ route table, right click on the _router2_ node, open the _Quagga_ console shell (`vtysh`), press 'q' to enable command input and execute:
+
+```console
+router2# show ip route
+```
+
+The output should be:
+
+```console
+router2# show ip route
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, A - Babel,
+       > - selected route, * - FIB route
+
+O   10.0.0.0/24 [110/10] is directly connected, eth0, 00:00:08
+C>* 10.0.0.0/24 is directly connected, eth0
+O   10.0.1.0/24 [110/10] is directly connected, eth1, 00:00:08
+C>* 10.0.1.0/24 is directly connected, eth1
+O   10.0.7.0/24 [110/10] is directly connected, eth2, 00:00:08
+C>* 10.0.7.0/24 is directly connected, eth2
+C>* 127.0.0.0/24 is directly connected, lo0
+O>* 127.0.0.1/32 [110/10] is directly connected, lo0, 00:00:08
+```
+
+If you ping the _server_ node from the _pc_ node, you will get the ping reply and if you check the table again, _router2_ should send every packet with the destination address for the 10.0.4.0/24 subnet via router 10.0.7.2 (_router7_). You can turn the _router7_ off by right clicking on the _router7_ node and selecting _Stop_. Now the _pc_ node will not be able to ping the _server_ node until routes are changed or _router7_ starts again.
+
+You can also check every route status in the `vtysh` shell with the `show ip ospf` command.
+
 ## DHCP
 ## DNS
 ## IPsec
