@@ -261,7 +261,7 @@ To run the SMTP and POP servers, position yourself in the `imunes-examples/DNS+M
 # ./start_mail
 ```
 
-To see SMTP packests, start capturing packets on the _eth0_ interface of the node _mm_ and use _Sylpheed_ (right click on the _mm_ node and click `Mail client`) to send an e-mail to `imunes@zpm.fer.hr`. If running _Sylpheed_ for the first time, follow the wizard to create a mailbox before sending a message:
+To see SMTP packets, start capturing packets on the _eth0_ interface of the node _mm_ and use _Sylpheed_ (right click on the _mm_ node and click `Mail client`) to send an e-mail to `imunes@zpm.fer.hr`. If running _Sylpheed_ for the first time, follow the wizard to create a mailbox before sending a message:
  - select _Create mailbox at the following default location_ (/root/Mail) -> OK
  - _Select account type_: `POP3` -> Forward
  - _Display name_: `Your Name`, _E-mail address_: `root@tel.fer.hr` -> Forward
@@ -280,5 +280,19 @@ After sending an e-mail, start capturing packets on the _eth0_ interface of the 
 Press _Get_ to fetch the previously sent message (the password for user `imunes` is `imunes`). Open the received message.
 
 The POP packets should be visible in the _Wireshark_.
+
+### WEB
+
+If not already running, _Execute_ the experiment and start the DNS servers as explained above.
+
+To run the web servers (`lighttpd`), position yourself in the `imunes-examples/DNS+Mail+WEB/` folder on your computer. Run the command:
+
+```console
+# ./start_http
+```
+
+The script configures the web servers for the entire network.
+
+To see HTTP packets, start _Wireshark_ on node _pc_ and its interface _eth0_. To make a HTTP connection, run _Firefox_ on node _pc_ by right clicking on it and clicking _Web Browser_. Type `www.tel.fer.hr` into the address field and wait for the page to load. You can also click on hyperlink `Link on ZPM` to make another HTTP connection.
 
 ## IPsec
