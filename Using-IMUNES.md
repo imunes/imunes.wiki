@@ -303,19 +303,19 @@ Open the topology `imunes-examples/ipsec/ipsec44.imn` and you should see this:
 
 _Execute_ the experiment, right click on the _routerX_ node and use _Wireshark_ to capture traffic on any interface.
 
-To configure and start `ipsec`, and to also to establish a secure connection, position yourself in the `imunes-examples/ipsec/` folder on your computer. Run the command:
+To configure and start `ipsec`, and also to establish a secure connection between routers _moon_ and _sun_, position yourself in the `imunes-examples/ipsec/` folder on your computer. Run the command:
 
 ```console
 # ./start44.sh
 ```
 
-Key exchange and security association packets should be visible in _Wireshark_ and the scripts output should confirm that the connection is established successfully.
+Key exchange and security association packets should be then visible in _Wireshark_ and the output of the script should confirm that the secure connection is established successfully.
 
 Double click on the _pc1_ node to open the console shell and execute:
 ```console
 root@pc1:/ # ping 10.0.1.20
 ```
 
-The _pc1_ node should get ping replies and _Wireshark_ should show `ESP` packets (encapsulated ping requests/replies) instead of ICMP packets.
+The _pc1_ node should get ping replies and _Wireshark_ should show `ESP` packets (encapsulated ping requests/replies) instead of plain ICMP packets.
 
 This example uses IPv4 traffic going through IPv4 IPsec tunnel (as noted by the suffix -44 in the name). There are also other IPsec IMUNES topologies and scripts in this folder (with suffixes -46, -64 and -66), which are similar to this example, but use other traffic/tunnel combinations.
