@@ -93,6 +93,61 @@ traceroute to 10.0.0.21 (10.0.0.21), 64 hops max, 52 byte packets
 Notice the different step values are actually the same routers but different interfaces, and the routes from _pc1_ and _server_ nodes are the same. Sometimes, this isn't the case (when routers configure their routes differently in different directions).
 
 ## RIP
+
+Open the topology `imunes-examples/RIP/RIP.imn` and you should see this:
+
+![](http://imunes.net/images/rip_topology.png)
+
+_Execute_ the experiment, right click on the _router3_ node and use _Wireshark_ to capture traffic on the _eth3_ interface.
+You will see _Request RIPv2_ packets and their _Response_ packets.
+
+_Response_ packet has the list of all the IP addresses and their metrics (number of routers in between) that _router1_ can "see", so now the _router3_ knows how to reach every one of them. Every router receives their neighbours' _Responses_ and depending on the lowest metric to reach some other non-neighbour route, specific router is selected as its next hop.
+
+Double click on the _pc7_ node to open the console shell and execute:
+```console
+root@pc7:/ # ping 10.0.7.2
+```
+
+to ping the _host5_ node and check whether the routers work.
+
+Next example shows what happens when one of the routers stops working.
+
+_Terminate_ the current experiment, open the topology `imunes-examples/RIP/RIP1.imn` and you should see this:
+
+![](http://imunes.net/images/rip1_topology.png)
+
+_Execute_ the experiment, right click on the _router2_ node and use _Wireshark_ to capture traffic on the _eth2_ interface.
+
+To show the _router2_ routing table, right click on the _router2_ node, open the Quagga console shell (`vtysh`), press `q` to enable command input and execute:
+
+```console
+router2# show ip rip
+```
+
+The output should be:
+```console
+router2# show ip rip
+Codes: R - RIP, C - connected, S - Static, O - OSPF, B - BGP
+Sub-codes:
+      (n) - normal, (s) - static, (d) - default, (r) - redistribute,
+      (i) - interface
+
+     Network            Next Hop         Metric From            Tag Time
+R(n) 0.0.0.0/0          10.0.7.2              2 10.0.7.2          0 02:51
+C(i) 10.0.0.0/24        0.0.0.0               1 self              0
+C(i) 10.0.1.0/24        0.0.0.0               1 self              0
+R(n) 10.0.2.0/24        10.0.1.2              2 10.0.1.2          0 02:51
+R(n) 10.0.3.0/24        10.0.0.1              2 10.0.0.1          0 02:51
+R(n) 10.0.4.0/24        10.0.7.2              2 10.0.7.2          0 02:51
+R(n) 10.0.5.0/24        10.0.1.2              3 10.0.1.2          0 02:51
+R(n) 10.0.6.0/24        10.0.7.2              3 10.0.7.2          0 02:51
+C(i) 10.0.7.0/24        0.0.0.0               1 self              0
+```
+
+If you ping the _server_ node from the _pc_ node, you will get the ping reply. According to the routing table, _router2_ should send every packet with the destination address for the 10.0.4.0/24 subnet on the _Next hop_ router 10.0.7.2 (_router7_). You can turn the _router7_ off by right clicking on the _router7_ node and selecting _Stop_. Now the _pc_ node will not be able to ping the _server_ node until routes are changed or _router7_ starts again.
+
+You can also check every route status in the `vtysh` shell with the `show ip rip status` command.
+
 ## OSPF
 ## DHCP
 ## DNS
