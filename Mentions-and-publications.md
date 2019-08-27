@@ -10,3 +10,5 @@
 * [Improving distributed traffic generation performance by using IMUNES network emulator - 2012](https://ieeexplore.ieee.org/abstract/document/6347630/)
 * [Performance analysis of a decentralized network simulator based on IMUNES - 2008](https://ieeexplore.ieee.org/abstract/document/4667606/)
 * [IMUNES Based Distributed Network Emulator - 2006](https://ieeexplore.ieee.org/abstract/document/4129897/)
+* [Operating System Support for Integrated Network Emulation in IMUNES - 2004](http://bib.irb.hr/datoteka/164092.zec-mikuc-2004.pdf)
+* [Implementing a Clonable Network Stack in the FreeBSD Kernel - 2003](http://static.usenix.org/publications/library/proceedings/usenix03/tech/freenix03/full_papers/zec/zec.pdf)
