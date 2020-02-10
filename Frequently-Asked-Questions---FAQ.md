@@ -1,3 +1,17 @@
+#### Can I install `<package>` and run it inside IMUNES nodes?
+Yes, you can! If the `<package>` is in the official repositories and you have an Internet connection, you can run:
+
+`$ pkg_imunes install <package>` on FreeBSD or
+
+`$ sudo apt-get_imunes install <package>`on Linux.
+
+If you need to install something that's not in the repository (or you don't have an Internet connection), on FreeBSD you can:
+1. copy all the necessary files to the IMUNES virtual root filesystem (default is `/var/imunes/vroot`), e.g. `/var/imunes/vroot/root/package`
+2. chroot into the IMUNES virtual root and position yourself in `/root/package`
+3. install the package as you normally would
+
+On Linux, you have to run the IMUNES docker container (default is `imunes/template`) in the interactive terminal mode, transfer all the necessary files (e.g. via mounting a volume) and build it as you normally would. Then, you need to `docker commit` the running image as `imunes/template` (or any other name if you don't want to overwrite the default IMUNES image).
+
 #### What is the difference between `External connection` node and `External interface` node?
 It would probably be easier to answer this question with the next two questions, so read ahead. Both of them will be using this example topology:
 
